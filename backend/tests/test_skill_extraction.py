@@ -5,6 +5,7 @@ from fastapi.testclient import TestClient
 
 import main
 from main import app
+from skills import SkillEvidence, extract_skill_evidence
 from skills.extract import extract_skill_ids, extract_skill_names
 from skills.taxonomy import (
     ALIAS_TO_ID,
@@ -149,6 +150,178 @@ def test_programming_language_detection_respects_sentence_boundaries(text, expec
 )
 def test_normalization(text, expected):
     assert extract_skill_names(text) == expected
+
+
+def test_extract_skill_evidence_returns_single_occurrence():
+    text = "Built a personal tool using Python."
+    start = text.index("Python")
+    assert extract_skill_evidence(text) == [
+        SkillEvidence("python", "Python", start, start + len("Python"), text, None)
+    ]
+
+
+def test_extract_skill_evidence_preserves_repeated_occurrences():
+    text = "Python and PYTHON."
+    starts = [text.index("Python"), text.index("PYTHON")]
+    evidence = extract_skill_evidence(text)
+
+    assert [item.skill_id for item in evidence] == ["python", "python"]
+    assert [item.matched_alias for item in evidence] == ["Python", "PYTHON"]
+    assert [(item.start, item.end) for item in evidence] == [
+        (start, start + len(alias))
+        for start, alias in zip(starts, ("Python", "PYTHON"))
+    ]
+    assert all(item.sentence == text for item in evidence)
+
+
+def test_extract_skill_evidence_keeps_multiple_skills_in_one_sentence():
+    text = "Built a REST API using Python."
+    evidence = extract_skill_evidence(text)
+
+    assert [(item.skill_id, item.matched_alias) for item in evidence] == [
+        ("rest-api", "REST API"),
+        ("python", "Python"),
+    ]
+    assert all(item.sentence == text for item in evidence)
+
+
+def test_extract_skill_evidence_does_not_merge_related_skills():
+    evidence = extract_skill_evidence("PySpark and Spark")
+    assert [item.skill_id for item in evidence] == ["pyspark", "spark"]
+
+
+def test_extract_skill_evidence_maps_casefold_expansion_to_original_offsets():
+    text = "Straße: Python"
+    start = text.index("Python")
+    evidence = extract_skill_evidence(text)
+
+    assert len(evidence) == 1
+    assert evidence[0].matched_alias == "Python"
+    assert (evidence[0].start, evidence[0].end) == (start, start + len("Python"))
+    assert text[evidence[0].start:evidence[0].end] == evidence[0].matched_alias
+
+
+def test_extract_skill_evidence_uses_the_section_for_each_occurrence():
+    text = "Skills:\nPython\n\nProjects:\nBuilt with Python."
+    evidence = extract_skill_evidence(text)
+
+    assert [(item.matched_alias, item.section) for item in evidence] == [
+        ("Python", "Skills"),
+        ("Python", "Projects"),
+    ]
+    assert [item.sentence for item in evidence] == [
+        "Python",
+        "Built with Python.",
+    ]
+
+
+@pytest.mark.parametrize(
+    ("heading", "expected_section"),
+    [
+        ("Professional Summary:", "Summary"),
+        ("## TECHNICAL   SKILLS:", "Skills"),
+        ("--- Academic Projects ---", "Projects"),
+        ("WORK EXPERIENCE:", "Experience"),
+        ("Internships", "Experience"),
+        ("Education:", "Education"),
+        ("Certifications", "Certifications"),
+    ],
+)
+def test_extract_skill_evidence_detects_section_heading_variations(
+    heading, expected_section
+):
+    evidence = extract_skill_evidence(f"{heading}\nPython")
+    assert evidence[0].section == expected_section
+
+
+def test_extract_skill_evidence_does_not_treat_prose_as_section_headings():
+    text = (
+        "Projects involve Python.\n"
+        "Experience with Java is useful.\n"
+        "Skills improve with TypeScript."
+    )
+    evidence = extract_skill_evidence(text)
+
+    assert [item.section for item in evidence] == [None, None, None]
+
+
+def test_extract_skill_evidence_does_not_treat_uppercase_prose_as_a_heading():
+    evidence = extract_skill_evidence("Skills:\nPROJECTS INCLUDE PYTHON\nExperience with Java.")
+
+    assert [item.section for item in evidence] == ["Skills", "Skills"]
+
+
+def test_extract_skill_evidence_resets_section_for_marked_unknown_heading():
+    evidence = extract_skill_evidence("Projects:\nPython\n# Awards\nJava")
+
+    assert [(item.skill_id, item.section) for item in evidence] == [
+        ("python", "Projects"),
+        ("java", None),
+    ]
+
+
+@pytest.mark.parametrize("line_break", ["\n", "\r\n", "\r"])
+def test_extract_skill_evidence_respects_line_sentence_boundaries(line_break):
+    evidence = extract_skill_evidence(f"Python{line_break}Java")
+
+    assert [(item.skill_id, item.sentence) for item in evidence] == [
+        ("python", "Python"),
+        ("java", "Java"),
+    ]
+
+
+def test_extract_skill_evidence_preserves_punctuation_in_sentences():
+    evidence = extract_skill_evidence("Python. Java! TypeScript?")
+
+    assert [(item.skill_id, item.sentence) for item in evidence] == [
+        ("python", "Python."),
+        ("java", "Java!"),
+        ("typescript", "TypeScript?"),
+    ]
+
+
+def test_extract_skill_evidence_preserves_c_and_r_ambiguity_rules():
+    assert [item.skill_id for item in extract_skill_evidence("Python and C")] == [
+        "python",
+        "c",
+    ]
+    assert [item.skill_id for item in extract_skill_evidence("Python and R")] == [
+        "python",
+        "r",
+    ]
+    assert [
+        item.skill_id for item in extract_skill_evidence("C programming and R language")
+    ] == ["c", "r"]
+    assert [item.skill_id for item in extract_skill_evidence("Python. The C variable.")] == [
+        "python",
+    ]
+    assert [
+        item.skill_id
+        for item in extract_skill_evidence("Python\nI used the R variable.")
+    ] == ["python"]
+    assert [
+        item.skill_id for item in extract_skill_evidence("C drive, vitamin C, C++, C#")
+    ] == ["cpp", "csharp"]
+
+
+def test_extract_skill_evidence_handles_empty_and_unknown_text():
+    assert extract_skill_evidence("") == []
+    assert extract_skill_evidence("Kotlin") == []
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Python and C", {"python", "c"}),
+        ("Python. The C variable.", {"python"}),
+        ("Python\nI used the R variable.", {"python"}),
+        ("C++ and C#", {"cpp", "csharp"}),
+        ("REST API", {"rest-api"}),
+    ],
+)
+def test_extract_skill_ids_remains_compatible_with_evidence(text, expected):
+    assert extract_skill_ids(text) == expected
+    assert {item.skill_id for item in extract_skill_evidence(text)} == expected
 
 
 def test_related_skills_are_not_aliases_and_do_not_affect_scoring():

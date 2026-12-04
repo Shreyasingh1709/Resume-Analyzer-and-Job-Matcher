@@ -1,6 +1,6 @@
 # Resume Analyzer & Job Matcher
 
-A full-stack project to analyze resumes and match them with job descriptions using LLM-based understanding, keyword extraction, and a modern interactive UI.
+A full-stack Phase 1 project that extracts catalogued skills from resumes and job descriptions, compares them with exact skill matching, and presents the results in a Streamlit UI. It does not use LLM-based understanding, semantic matching, embeddings, or contextual inference.
 
 ---
 
@@ -17,14 +17,21 @@ A full-stack project to analyze resumes and match them with job descriptions usi
 
 ```
 Resume Analyzer and Job Matcher/
-├── backend/
-│   ├── main.py
-│   ├── requirements.txt
-│   └── README.md
-├── frontend/
-│   ├── app.py
-│   └── requirements.txt
-└── README.md  # (this file)
+|-- backend/
+|   |-- main.py
+|   |-- requirements.txt
+|   |-- pytest.ini
+|   |-- skills/
+|   |   |-- __init__.py
+|   |   |-- extract.py
+|   |   `-- taxonomy.py
+|   |-- tests/
+|   |   `-- test_skill_extraction.py
+|   `-- README.md
+|-- frontend/
+|   |-- app.py
+|   `-- requirements.txt
+`-- README.md
 ```
 
 ---
@@ -37,13 +44,18 @@ Resume Analyzer and Job Matcher/
   - `POST /analyze_match` — Analyze and match resume with job description
   - `GET /` — Health check
 - **Skills Extraction:**
-  - Uses a transformer-based NER model
-  - Adds custom keyword extraction for programming languages and technical terms
+  - `backend/skills/taxonomy.py` defines skills, canonical IDs, aliases, and related-skill relationships; `backend/skills/extract.py` extracts recognized skills and normalizes them to canonical IDs
+  - Related skills are stored separately from aliases and do not affect matching
+  - Matches by exact canonical-ID intersection, with score `int(len(matched) / max(len(job_skills), 1) * 100)`
+  - Suggestions identify job-description skills missing from the resume
+- **Input limitations:** PDF text is extracted with `pdfplumber`; TXT content is decoded as UTF-8. Scanned PDFs are not OCR-processed, and extraction is limited to the configured taxonomy and detection rules.
+- **API request:** `POST /analyze_match` requires a `resume` file and accepts either an optional `job_description_file` or `job_description` text. PDF and TXT are supported; when both job-description fields are supplied, the file is used. The response includes `match_score`, `extracted_skills`, and `suggestions`.
 - **How to run:**
   1. `cd backend`
   2. `pip install -r requirements.txt`
   3. `uvicorn main:app --reload`
   4. Visit [http://localhost:8000/docs](http://localhost:8000/docs) for API docs
+- **Tests:** From `backend/`, run `python -m pytest -v`.
 
 ---
 

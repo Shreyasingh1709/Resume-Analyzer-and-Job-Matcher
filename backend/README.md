@@ -1,6 +1,6 @@
 # Resume Analyzer & Job Matcher Backend
 
-The backend is a FastAPI service for extracting catalogued skills from resumes and job descriptions, then comparing them using the Phase 1 matching algorithm. It does not use an LLM, embeddings, semantic matching, contextual inference, or transformer-based NER.
+The backend is a FastAPI service that extracts catalogued skills and occurrence-level resume evidence, then deterministically assesses evidence for job-description requirements. It does not use LLMs, embeddings, semantic similarity, external AI APIs, or transformer-based NER.
 
 ## Setup
 
@@ -13,10 +13,10 @@ uvicorn main:app --reload
 
 The API is available at [http://localhost:8000](http://localhost:8000), with interactive documentation at [http://localhost:8000/docs](http://localhost:8000/docs).
 
-Run the backend tests from this directory with:
+Run the backend tests from this directory with Python 3.10:
 
 ```bash
-python -m pytest -v
+py -3.10 -m pytest -v
 ```
 
 ## Endpoints
@@ -44,19 +44,30 @@ On success, the JSON response contains:
 | Field | Type | Description |
 | --- | --- | --- |
 | `match_score` | Integer | Match percentage from 0 to 100. |
-| `extracted_skills` | String array | Canonical display names of skills found in the resume. |
-| `suggestions` | String array | Missing job skills to add or highlight, plus a general tailoring suggestion when the score is below 100. |
+| `extracted_skills` | String array | Canonical display names of skills found in the resume, including weak mentions. |
+| `suggestions` | String array | Practical evidence to add for weak mentions, missing skills to add or highlight, and a general tailoring suggestion when the score is below 100. |
 
-## Phase 1 extraction and matching
+## Skill extraction and contextual matching
 
-`skills/taxonomy.py` defines skills, canonical IDs, aliases, and related-skill relationships. `skills/extract.py` finds recognized aliases in the input and normalizes them to canonical skill IDs. Related skills are stored separately from aliases; they do not make a match and do not affect scoring.
+`skills/taxonomy.py` defines skills, canonical IDs, aliases, and directed relationships. `skills/extract.py` normalizes recognized aliases to canonical IDs and can capture every occurrence as `SkillEvidence`, including its matched alias, original-text offsets, sentence, and detected section. Extraction is limited to the configured taxonomy and detection rules; it does not infer unlisted skills or synonyms.
 
-Matching uses exact intersection of the resume and job-description canonical skill IDs. The score is:
+`skills/contextual_matching.py` assesses each canonical job requirement as `direct`, `related`, `weak`, or `missing`:
 
 ```text
-int(len(matched) / max(len(job_skills), 1) * 100)
+direct: the exact skill has practical action-and-skill evidence in the same clause
+related: an explicitly allowlisted directed taxonomy relationship has qualifying practical evidence
+weak: the exact skill is mentioned, but practical use is not established
+missing: neither direct nor eligible related evidence is present
 ```
 
-Suggestions identify job-description skills that are absent from the resume. Extraction is limited to the configured taxonomy and detection rules; it does not infer skills from context or understand unlisted synonyms.
+The related-support allowlist is empty by default. A taxonomy relationship alone does not establish support; reverse and transitive relationships are not inferred. Action cues are conservative deterministic rules, not a language model. Projects and Experience labels can corroborate an evidence record, but a section heading or skill mention alone never demonstrates practical use.
+
+The score counts only direct and explicitly approved related requirements:
+
+```text
+int((supported_requirements / max(total_requirements, 1)) * 100)
+```
+
+Weak and missing requirements do not count as supported. Suggestions distinguish a weak mention from a skill with no supporting evidence. The API response schema and endpoint behavior remain unchanged.
 
 The [Streamlit frontend](../frontend/) sends requests to this API.

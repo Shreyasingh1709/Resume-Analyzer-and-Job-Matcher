@@ -384,7 +384,13 @@ def test_unsupported_relationship_kind_raises():
 def test_response_contract_and_alias_match(client):
     response = client.post(
         "/analyze_match",
-        files={"resume": ("resume.txt", b"Machine Learning", "text/plain")},
+        files={
+            "resume": (
+                "resume.txt",
+                b"Developed machine learning models.",
+                "text/plain",
+            )
+        },
         data={"job_description": "ML"},
     )
     assert response.status_code == 200

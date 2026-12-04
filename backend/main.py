@@ -3,7 +3,8 @@ from fastapi.responses import JSONResponse
 from typing import Optional
 import pdfplumber
 
-from skills.extract import extract_skill_ids, names_for
+from skills.contextual_matching import EvidenceClassification, assess_requirements
+from skills.extract import extract_skill_evidence, extract_skill_ids, names_for
 
 app = FastAPI()
 
@@ -31,10 +32,36 @@ async def analyze_match(
         return JSONResponse(status_code=400, content={"error": "No job description provided."})
     resume_skills = extract_skill_ids(resume_text)
     job_skills = extract_skill_ids(job_desc_text)
-    matched = resume_skills & job_skills
-    missing = job_skills - resume_skills
-    match_score = int(len(matched) / max(len(job_skills), 1) * 100)
-    suggestions = [f"Add or highlight skill: {name}" for name in names_for(missing)]
+    assessments = assess_requirements(
+        job_skills,
+        extract_skill_evidence(resume_text),
+        resume_text,
+    )
+    supported = {
+        assessment.required_skill_id
+        for assessment in assessments
+        if assessment.classification
+        in {EvidenceClassification.DIRECT, EvidenceClassification.RELATED}
+    }
+    weak = {
+        assessment.required_skill_id
+        for assessment in assessments
+        if assessment.classification is EvidenceClassification.WEAK
+    }
+    missing = {
+        assessment.required_skill_id
+        for assessment in assessments
+        if assessment.classification is EvidenceClassification.MISSING
+    }
+    match_score = int(len(supported) / max(len(job_skills), 1) * 100)
+    suggestions = [
+        f"Add practical evidence for skill: {name}"
+        for name in names_for(weak)
+    ]
+    suggestions.extend(
+        f"Add or highlight skill: {name}"
+        for name in names_for(missing)
+    )
     if match_score < 100:
         suggestions.append("Tailor your resume to better match the job description.")
     return {

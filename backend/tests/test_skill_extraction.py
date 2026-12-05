@@ -449,5 +449,6 @@ def test_ner_model_is_not_loaded():
     source = Path(main.__file__).read_text(encoding="utf-8")
     requirements = Path(__file__).resolve().parents[1] / "requirements.txt"
     assert not hasattr(main, "ner")
-    assert "transformers" not in source
-    assert "transformers" not in requirements.read_text(encoding="utf-8").lower()
+    assert "AutoModelForTokenClassification" not in source
+    assert "pipeline(" not in source
+    assert "sentence-transformers" in requirements.read_text(encoding="utf-8").lower()

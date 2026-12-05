@@ -1,6 +1,9 @@
+import threading
+
 from fastapi.testclient import TestClient
 import pytest
 
+import main
 from main import app
 from skills.contextual_matching import (
     EvidenceClassification,
@@ -8,6 +11,7 @@ from skills.contextual_matching import (
     assess_requirements,
 )
 from skills.extract import extract_skill_evidence, extract_skill_ids
+from skills.semantic_matching import SemanticCandidate, SemanticClassification
 
 
 def _assess(required_skill_ids, resume_text, support_allowlist=None):
@@ -343,6 +347,199 @@ def test_api_response_contract_uses_contextual_coverage():
     assert body["suggestions"] == []
 
 
+def test_resume_evidence_is_opt_in_request_scoped_and_not_logged(caplog):
+    private_marker = "PRIVATE_RESUME_SENTINEL"
+    resume_text = (
+        f"{private_marker}: Developed a data preprocessing pipeline using Python."
+    )
+    unrelated_resume = "Built a database using SQL."
+
+    with TestClient(app) as client:
+        default_response = client.post(
+            "/analyze_match",
+            files={"resume": ("resume.txt", resume_text.encode(), "text/plain")},
+            data={"job_description": "Python"},
+        )
+        explainable_response = client.post(
+            "/analyze_match",
+            files={"resume": ("resume.txt", resume_text.encode(), "text/plain")},
+            data={
+                "job_description": "Python",
+                "explainable_scoring": "true",
+            },
+        )
+        unrelated_response = client.post(
+            "/analyze_match",
+            files={
+                "resume": (
+                    "other-resume.txt",
+                    unrelated_resume.encode(),
+                    "text/plain",
+                )
+            },
+            data={"job_description": "SQL"},
+        )
+
+    assert default_response.status_code == 200
+    assert list(default_response.json()) == [
+        "match_score",
+        "extracted_skills",
+        "suggestions",
+    ]
+    assert private_marker not in default_response.text
+    explainable_body = explainable_response.json()
+    assert private_marker in explainable_body["requirement_assessments"][0][
+        "evidence"
+    ][0]["context"]
+    assert private_marker not in unrelated_response.text
+    assert private_marker not in caplog.text
+
+
+def test_semantic_assessments_are_opt_in_and_do_not_change_contextual_score(
+    monkeypatch,
+):
+    scoring_thread_ids = []
+    route_thread_ids = []
+    original_assess_requirements = main.assess_requirements
+
+    def capture_route_thread(*args, **kwargs):
+        route_thread_ids.append(threading.get_ident())
+        return original_assess_requirements(*args, **kwargs)
+
+    def fake_score_candidates(requirements, evidence):
+        scoring_thread_ids.append(threading.get_ident())
+        return [
+            SemanticCandidate(requirement, evidence[0], 0.9, True, None)
+            for requirement in requirements
+        ]
+
+    monkeypatch.setattr(main, "score_candidates", fake_score_candidates)
+    monkeypatch.setattr(main, "assess_requirements", capture_route_thread)
+    with TestClient(app) as client:
+        response = client.post(
+            "/analyze_match",
+            files={
+                "resume": (
+                    "resume.txt",
+                    b"Built REST endpoints with FastAPI.",
+                    "text/plain",
+                )
+            },
+            data={
+                "job_description": "Build and maintain REST APIs for backend services.",
+                "semantic_matching": "true",
+                "explainable_scoring": "true",
+            },
+        )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert {
+        "match_score",
+        "extracted_skills",
+        "suggestions",
+    }.issubset(body)
+    assert body["match_score"] == 0
+    assert body["explainable_score"] == 100
+    assert body["supported_requirements"] == 1
+    assert body["total_requirements"] == 1
+    assert body["requirement_assessments"][0]["support_source"] == "semantic"
+    assert body["semantic_assessments"] == [
+        {
+            "requirement_id": "rest-api:0",
+            "skill_id": "rest-api",
+            "requirement": "Build and maintain REST APIs for backend services.",
+            "classification": SemanticClassification.SEMANTIC.value,
+            "similarity": 0.9,
+            "reason_code": "semantic_similarity_with_practical_evidence",
+            "evidence": {
+                "text": "Built REST endpoints with FastAPI.",
+                "start": 0,
+                "end": len("Built REST endpoints with FastAPI."),
+            },
+        }
+    ]
+    assert scoring_thread_ids[0] != route_thread_ids[0]
+
+
+def test_explainable_score_reports_contextual_support_and_original_offsets():
+    resume_text = "Developed a data preprocessing pipeline using Python."
+    skill_start = resume_text.index("Python")
+    with TestClient(app) as client:
+        response = client.post(
+            "/analyze_match",
+            files={
+                "resume": (
+                    "resume.txt",
+                    resume_text.encode("utf-8"),
+                    "text/plain",
+                )
+            },
+            data={
+                "job_description": "Python and SQL",
+                "explainable_scoring": "true",
+            },
+        )
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["match_score"] == 50
+    assert body["explainable_score"] == 50
+    assert body["supported_requirements"] == 1
+    assert body["total_requirements"] == 2
+    assert body["requirement_assessments"] == [
+        {
+            "skill_id": "python",
+            "skill": "Python",
+            "classification": "direct",
+            "support_source": "contextual",
+            "reason_code": "direct_practical_use_in_context",
+            "semantic_similarity": None,
+            "evidence": [
+                {
+                    "text": "Python",
+                    "start": skill_start,
+                    "end": skill_start + len("Python"),
+                    "context": resume_text,
+                    "source": "contextual",
+                    "skill_id": "python",
+                    "section": None,
+                }
+            ],
+        },
+        {
+            "skill_id": "sql",
+            "skill": "SQL",
+            "classification": "missing",
+            "support_source": None,
+            "reason_code": "no_direct_or_approved_related_evidence",
+            "semantic_similarity": None,
+            "evidence": [],
+        },
+    ]
+
+
+def test_semantic_model_failure_is_reported_without_fallback(monkeypatch):
+    def fail_to_load_model(requirements, evidence):
+        raise RuntimeError("model load failed")
+
+    monkeypatch.setattr(main, "score_candidates", fail_to_load_model)
+    with TestClient(app) as client:
+        response = client.post(
+            "/analyze_match",
+            files={"resume": ("resume.txt", b"Built REST endpoints.", "text/plain")},
+            data={
+                "job_description": "Build REST APIs.",
+                "semantic_matching": "true",
+            },
+        )
+
+    assert response.status_code == 503
+    assert response.json() == {
+        "error": "Semantic matching unavailable: model load failed"
+    }
+
+
 def test_api_distinguishes_weak_and_missing_suggestions():
     with TestClient(app) as client:
         response = client.post(
@@ -388,6 +585,33 @@ def test_missing_job_description_error_contract_is_unchanged():
 
     assert response.status_code == 400
     assert response.json() == {"error": "No job description provided."}
+
+
+@pytest.mark.parametrize(
+    ("filename", "content", "media_type"),
+    [
+        ("resume.txt", b"\xff\xfe", "text/plain"),
+        ("resume.pdf", b"not a valid PDF", "application/pdf"),
+    ],
+)
+def test_invalid_uploaded_documents_return_safe_client_error(
+    filename,
+    content,
+    media_type,
+):
+    with TestClient(app) as client:
+        response = client.post(
+            "/analyze_match",
+            files={"resume": (filename, content, media_type)},
+            data={"job_description": "Python"},
+        )
+
+    assert response.status_code == 400
+    assert response.json() == {
+        "error": "Uploaded document must be a valid PDF or UTF-8 text file."
+    }
+    assert "traceback" not in response.text.casefold()
+    assert "pdfminer" not in response.text.casefold()
 
 
 def test_root_endpoint_is_unchanged():

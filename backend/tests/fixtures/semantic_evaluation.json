@@ -1,0 +1,1561 @@
+{
+  "schema_version": 2,
+  "dataset_id": "semantic-phase4-draft-002",
+  "dataset_status": "reviewed",
+  "review_status": "reviewed",
+  "review": {
+    "reviewer": "User-approved synthetic dataset",
+    "reviewed_at": "2026-12-05",
+    "notes": "Synthetic labels approved for preliminary evaluation only; not a real-world performance benchmark."
+  },
+  "model": {
+    "name": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": null,
+    "max_sequence_tokens": 256
+  },
+  "split_policy": {
+    "name": "concept_and_paraphrase_family_grouped",
+    "description": "Concepts and paraphrase families are assigned wholly to one split; evidence and candidate pairs follow the requirement split.",
+    "splits": [
+      "calibration",
+      "held_out"
+    ],
+    "threshold_selection": "Maximize requirement-level practical-support F1 on calibration data; break ties by higher precision. Held-out labels never select the threshold."
+  },
+  "requirements": [
+    {
+      "requirement_id": "req-rest-api",
+      "text": "Build and maintain REST APIs for backend services.",
+      "concept_id": "rest-api-backend-development",
+      "paraphrase_family_id": "rest-api-implementation",
+      "split": "calibration",
+      "candidate_evidence_ids": [
+        "ev-fastapi-rest",
+        "ev-rest-learning",
+        "ev-python-cleaning",
+        "ev-api-specification"
+      ],
+      "proposed_labels": {
+        "supported": true,
+        "supporting_evidence_ids": [
+          "ev-fastapi-rest"
+        ],
+        "rationale": "Proposed support is based only on candidate pairs labeled practical_support=true."
+      },
+      "reviewed_labels": {
+        "supported": true,
+        "supporting_evidence_ids": [
+          "ev-fastapi-rest"
+        ],
+        "rationale": "Proposed support is based only on candidate pairs labeled practical_support=true."
+      }
+    },
+    {
+      "requirement_id": "req-data-viz",
+      "text": "Analyze datasets and communicate insights through interactive visualizations.",
+      "concept_id": "data-analysis-visualization",
+      "paraphrase_family_id": "data-insight-visualization",
+      "split": "calibration",
+      "candidate_evidence_ids": [
+        "ev-plotly-analysis",
+        "ev-viz-familiarity",
+        "ev-sql-dataset-query",
+        "ev-customer-api"
+      ],
+      "proposed_labels": {
+        "supported": true,
+        "supporting_evidence_ids": [
+          "ev-plotly-analysis"
+        ],
+        "rationale": "Proposed support is based only on candidate pairs labeled practical_support=true."
+      },
+      "reviewed_labels": {
+        "supported": true,
+        "supporting_evidence_ids": [
+          "ev-plotly-analysis"
+        ],
+        "rationale": "Proposed support is based only on candidate pairs labeled practical_support=true."
+      }
+    },
+    {
+      "requirement_id": "req-python-automation",
+      "text": "Automate recurring data workflows with Python scripts.",
+      "concept_id": "python-workflow-automation",
+      "paraphrase_family_id": "python-data-automation",
+      "split": "calibration",
+      "candidate_evidence_ids": [
+        "ev-python-automation",
+        "ev-python-learning",
+        "ev-python-query",
+        "ev-plotly-dashboard"
+      ],
+      "proposed_labels": {
+        "supported": true,
+        "supporting_evidence_ids": [
+          "ev-python-automation"
+        ],
+        "rationale": "Proposed support is based only on candidate pairs labeled practical_support=true."
+      },
+      "reviewed_labels": {
+        "supported": true,
+        "supporting_evidence_ids": [
+          "ev-python-automation"
+        ],
+        "rationale": "Proposed support is based only on candidate pairs labeled practical_support=true."
+      }
+    },
+    {
+      "requirement_id": "req-sql-operations",
+      "text": "Write optimized SQL queries and manage relational database operations.",
+      "concept_id": "sql-database-operations",
+      "paraphrase_family_id": "sql-query-optimization",
+      "split": "calibration",
+      "candidate_evidence_ids": [
+        "ev-postgres-optimization",
+        "ev-sql-learning",
+        "ev-spreadsheet-automation",
+        "ev-sql-dashboard"
+      ],
+      "proposed_labels": {
+        "supported": true,
+        "supporting_evidence_ids": [
+          "ev-postgres-optimization"
+        ],
+        "rationale": "Proposed support is based only on candidate pairs labeled practical_support=true."
+      },
+      "reviewed_labels": {
+        "supported": true,
+        "supporting_evidence_ids": [
+          "ev-postgres-optimization"
+        ],
+        "rationale": "Proposed support is based only on candidate pairs labeled practical_support=true."
+      }
+    },
+    {
+      "requirement_id": "req-cloud-identity",
+      "text": "Implement role-based access controls and identity federation for cloud applications.",
+      "concept_id": "cloud-identity-access-control",
+      "paraphrase_family_id": "cloud-iam-federation",
+      "split": "calibration",
+      "candidate_evidence_ids": [
+        "ev-cloud-iam-familiarity",
+        "ev-cloud-jwt-authentication",
+        "ev-cloud-sandbox-role"
+      ],
+      "proposed_labels": {
+        "supported": false,
+        "supporting_evidence_ids": [],
+        "rationale": "The candidates mention adjacent identity work or familiarity but do not demonstrate implementing cloud application access controls and federation."
+      },
+      "reviewed_labels": {
+        "supported": false,
+        "supporting_evidence_ids": [],
+        "rationale": "The candidates mention adjacent identity work or familiarity but do not demonstrate implementing cloud application access controls and federation."
+      }
+    },
+    {
+      "requirement_id": "req-redis-cache",
+      "text": "Optimize Redis cache performance and manage cache invalidation for a web application.",
+      "concept_id": "redis-cache-performance",
+      "paraphrase_family_id": "redis-cache-operations",
+      "split": "calibration",
+      "candidate_evidence_ids": [
+        "ev-redis-familiarity",
+        "ev-memory-cache",
+        "ev-redis-local"
+      ],
+      "proposed_labels": {
+        "supported": false,
+        "supporting_evidence_ids": [],
+        "rationale": "The candidates show familiarity or incomplete and adjacent caching work, but none demonstrates Redis performance tuning and cache invalidation."
+      },
+      "reviewed_labels": {
+        "supported": false,
+        "supporting_evidence_ids": [],
+        "rationale": "The candidates show familiarity or incomplete and adjacent caching work, but none demonstrates Redis performance tuning and cache invalidation."
+      }
+    },
+    {
+      "requirement_id": "req-ml-development",
+      "text": "Develop and evaluate machine-learning models for classification tasks.",
+      "concept_id": "machine-learning-model-development",
+      "paraphrase_family_id": "train-evaluate-models",
+      "split": "held_out",
+      "candidate_evidence_ids": [
+        "ev-trained-classifier",
+        "ev-pretrained-classifier",
+        "ev-ml-future",
+        "ev-sales-dashboard"
+      ],
+      "proposed_labels": {
+        "supported": true,
+        "supporting_evidence_ids": [
+          "ev-trained-classifier"
+        ],
+        "rationale": "Proposed support is based only on candidate pairs labeled practical_support=true."
+      },
+      "reviewed_labels": {
+        "supported": true,
+        "supporting_evidence_ids": [
+          "ev-trained-classifier"
+        ],
+        "rationale": "Proposed support is based only on candidate pairs labeled practical_support=true."
+      }
+    },
+    {
+      "requirement_id": "req-data-pipelines",
+      "text": "Design and maintain reliable ETL pipelines for data ingestion and transformation.",
+      "concept_id": "data-engineering-pipelines",
+      "paraphrase_family_id": "etl-pipeline-engineering",
+      "split": "held_out",
+      "candidate_evidence_ids": [
+        "ev-airflow-etl",
+        "ev-warehouse-query",
+        "ev-airflow-familiarity",
+        "ev-account-api"
+      ],
+      "proposed_labels": {
+        "supported": true,
+        "supporting_evidence_ids": [
+          "ev-airflow-etl"
+        ],
+        "rationale": "Proposed support is based only on candidate pairs labeled practical_support=true."
+      },
+      "reviewed_labels": {
+        "supported": true,
+        "supporting_evidence_ids": [
+          "ev-airflow-etl"
+        ],
+        "rationale": "Proposed support is based only on candidate pairs labeled practical_support=true."
+      }
+    },
+    {
+      "requirement_id": "req-container-deployment",
+      "text": "Containerize services and deploy them to cloud production environments.",
+      "concept_id": "containerization-cloud-deployment",
+      "paraphrase_family_id": "container-production-deployment",
+      "split": "held_out",
+      "candidate_evidence_ids": [
+        "ev-docker-aws",
+        "ev-docker-local-only",
+        "ev-kubernetes-interest",
+        "ev-pytest-container"
+      ],
+      "proposed_labels": {
+        "supported": true,
+        "supporting_evidence_ids": [
+          "ev-docker-aws"
+        ],
+        "rationale": "Proposed support is based only on candidate pairs labeled practical_support=true."
+      },
+      "reviewed_labels": {
+        "supported": true,
+        "supporting_evidence_ids": [
+          "ev-docker-aws"
+        ],
+        "rationale": "Proposed support is based only on candidate pairs labeled practical_support=true."
+      }
+    },
+    {
+      "requirement_id": "req-software-testing",
+      "text": "Design and run automated integration tests to ensure software quality.",
+      "concept_id": "testing-software-quality",
+      "paraphrase_family_id": "automated-integration-testing",
+      "split": "held_out",
+      "candidate_evidence_ids": [
+        "ev-pytest-integration",
+        "ev-test-plan-review",
+        "ev-testing-interest",
+        "ev-microservice-deploy"
+      ],
+      "proposed_labels": {
+        "supported": true,
+        "supporting_evidence_ids": [
+          "ev-pytest-integration"
+        ],
+        "rationale": "Proposed support is based only on candidate pairs labeled practical_support=true."
+      },
+      "reviewed_labels": {
+        "supported": true,
+        "supporting_evidence_ids": [
+          "ev-pytest-integration"
+        ],
+        "rationale": "Proposed support is based only on candidate pairs labeled practical_support=true."
+      }
+    },
+    {
+      "requirement_id": "req-kubernetes-operations",
+      "text": "Operate Kubernetes clusters and troubleshoot production incidents.",
+      "concept_id": "kubernetes-cluster-operations",
+      "paraphrase_family_id": "kubernetes-production-operations",
+      "split": "held_out",
+      "candidate_evidence_ids": [
+        "ev-managed-container-service",
+        "ev-kubernetes-learning",
+        "ev-kubernetes-familiarity"
+      ],
+      "proposed_labels": {
+        "supported": false,
+        "supporting_evidence_ids": [],
+        "rationale": "No candidate evidence demonstrates completed practical support for this requirement."
+      },
+      "reviewed_labels": {
+        "supported": false,
+        "supporting_evidence_ids": [],
+        "rationale": "No candidate evidence demonstrates completed practical support for this requirement."
+      }
+    },
+    {
+      "requirement_id": "req-no-evidence",
+      "text": "Operate a distributed tracing platform for microservice observability.",
+      "concept_id": "distributed-tracing-operations",
+      "paraphrase_family_id": "trace-platform-operations",
+      "split": "held_out",
+      "candidate_evidence_ids": [],
+      "proposed_labels": {
+        "supported": false,
+        "supporting_evidence_ids": [],
+        "rationale": "No candidate evidence record is available for this requirement."
+      },
+      "reviewed_labels": {
+        "supported": false,
+        "supporting_evidence_ids": [],
+        "rationale": "No candidate evidence record is available for this requirement."
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "ev-fastapi-rest",
+      "text": "Built REST endpoints with FastAPI, then maintained them through route updates and request-validation fixes.",
+      "section": "Projects",
+      "split": "calibration",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-rest-learning",
+      "text": "Interested in learning how to build REST APIs with Python.",
+      "section": "Summary",
+      "split": "calibration",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-python-cleaning",
+      "text": "Automated CSV cleanup with a Python script for the finance team.",
+      "section": "Experience",
+      "split": "calibration",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-api-specification",
+      "text": "Created a backend service design and documented an API specification without implementing endpoints.",
+      "section": "Projects",
+      "split": "calibration",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-plotly-analysis",
+      "text": "Analyzed customer data and built interactive Plotly dashboards to communicate trends.",
+      "section": "Experience",
+      "split": "calibration",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-viz-familiarity",
+      "text": "Familiar with Tableau and data visualization concepts.",
+      "section": "Skills",
+      "split": "calibration",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-sql-dataset-query",
+      "text": "Queried a customer dataset with SQL and exported the results for review.",
+      "section": "Projects",
+      "split": "calibration",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-customer-api",
+      "text": "Deployed a REST API for customer account records.",
+      "section": "Experience",
+      "split": "calibration",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-python-automation",
+      "text": "Automated data cleaning using Python scripts and scheduled recurring imports.",
+      "section": "Projects",
+      "split": "calibration",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-python-learning",
+      "text": "Interested in learning Python automation.",
+      "section": "Summary",
+      "split": "calibration",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-python-query",
+      "text": "Queried a dataset using Python and summarized the returned rows.",
+      "section": "Projects",
+      "split": "calibration",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-plotly-dashboard",
+      "text": "Built a dashboard using Plotly to present monthly sales results.",
+      "section": "Experience",
+      "split": "calibration",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-postgres-optimization",
+      "text": "Optimized SQL queries and managed PostgreSQL indexes for production reports.",
+      "section": "Experience",
+      "split": "calibration",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-sql-learning",
+      "text": "Currently learning SQL query optimization and database administration.",
+      "section": "Summary",
+      "split": "calibration",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-spreadsheet-automation",
+      "text": "Used Python to automate spreadsheet reports for the operations team.",
+      "section": "Projects",
+      "split": "calibration",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-sql-dashboard",
+      "text": "Created a dashboard from SQL query results in a read-only analytics workspace.",
+      "section": "Projects",
+      "split": "calibration",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-cloud-iam-familiarity",
+      "text": "Familiar with AWS IAM roles and OAuth2 identity federation concepts.",
+      "section": "Skills",
+      "split": "calibration",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-cloud-jwt-authentication",
+      "text": "Implemented JWT authentication middleware for an internal REST API.",
+      "section": "Experience",
+      "split": "calibration",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-cloud-sandbox-role",
+      "text": "Configured least-privilege IAM roles in a sandbox account for a training exercise, without connecting them to an application.",
+      "section": "Projects",
+      "split": "calibration",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-redis-familiarity",
+      "text": "Familiar with Redis caching and cache invalidation patterns.",
+      "section": "Skills",
+      "split": "calibration",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-memory-cache",
+      "text": "Added an in-memory cache to a Python function to reduce repeated calculations.",
+      "section": "Projects",
+      "split": "calibration",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-redis-local",
+      "text": "Configured Redis locally for development but did not tune performance or implement cache invalidation.",
+      "section": "Projects",
+      "split": "calibration",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-trained-classifier",
+      "text": "Trained and evaluated a gradient-boosted classifier with scikit-learn.",
+      "section": "Projects",
+      "split": "held_out",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-pretrained-classifier",
+      "text": "Used a pretrained classifier to score incoming customer records.",
+      "section": "Experience",
+      "split": "held_out",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-ml-future",
+      "text": "Plan to build machine-learning models using Python in a future project.",
+      "section": "Summary",
+      "split": "held_out",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-sales-dashboard",
+      "text": "Designed a dashboard to visualize weekly sales KPIs.",
+      "section": "Experience",
+      "split": "held_out",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-airflow-etl",
+      "text": "Built Airflow ETL pipelines to ingest and transform event data reliably.",
+      "section": "Projects",
+      "split": "held_out",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-warehouse-query",
+      "text": "Queried warehouse tables with SQL to report weekly totals.",
+      "section": "Experience",
+      "split": "held_out",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-airflow-familiarity",
+      "text": "Familiar with Apache Airflow and ETL concepts.",
+      "section": "Skills",
+      "split": "held_out",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-account-api",
+      "text": "Implemented REST endpoints for account management services.",
+      "section": "Experience",
+      "split": "held_out",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-docker-aws",
+      "text": "Containerized a FastAPI service with Docker and deployed it to an AWS production environment.",
+      "section": "Experience",
+      "split": "held_out",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-docker-local-only",
+      "text": "Built a Docker image locally and ran it for development, without a cloud deployment.",
+      "section": "Projects",
+      "split": "held_out",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-kubernetes-interest",
+      "text": "Interested in learning Kubernetes deployment for future projects.",
+      "section": "Summary",
+      "split": "held_out",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-pytest-container",
+      "text": "Wrote automated unit tests for a Python library.",
+      "section": "Projects",
+      "split": "held_out",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-pytest-integration",
+      "text": "Wrote, ran, and maintained automated pytest integration tests for backend services.",
+      "section": "Experience",
+      "split": "held_out",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-test-plan-review",
+      "text": "Reviewed a test plan and discussed quality practices with the development team.",
+      "section": "Experience",
+      "split": "held_out",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-testing-interest",
+      "text": "Want to learn automated testing with pytest.",
+      "section": "Summary",
+      "split": "held_out",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-microservice-deploy",
+      "text": "Deployed a containerized microservice to a production environment.",
+      "section": "Projects",
+      "split": "held_out",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-managed-container-service",
+      "text": "Deployed a Docker container to AWS using a managed application service.",
+      "section": "Experience",
+      "split": "held_out",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-kubernetes-learning",
+      "text": "Interested in learning Kubernetes cluster administration.",
+      "section": "Summary",
+      "split": "held_out",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    },
+    {
+      "evidence_id": "ev-kubernetes-familiarity",
+      "text": "Familiar with Kubernetes terminology and cluster concepts.",
+      "section": "Skills",
+      "split": "held_out",
+      "proposed_labels": {
+        "note": "Synthetic evidence record; pair-level labels are proposals for human review."
+      }
+    }
+  ],
+  "candidate_pairs": [
+    {
+      "requirement_id": "req-rest-api",
+      "evidence_id": "ev-fastapi-rest",
+      "split": "calibration",
+      "proposed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It describes implementing REST endpoints, the core capability requested.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed practical work: building REST endpoints and maintaining them through route updates and request-validation fixes.",
+        "practical_support": true,
+        "practical_support_rationale": "It explicitly describes building REST endpoints with FastAPI and maintaining them through route updates and request-validation fixes."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It describes implementing REST endpoints, the core capability requested.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed practical work: building REST endpoints and maintaining them through route updates and request-validation fixes.",
+        "practical_support": true,
+        "practical_support_rationale": "It explicitly describes building REST endpoints with FastAPI and maintaining them through route updates and request-validation fixes."
+      }
+    },
+    {
+      "requirement_id": "req-rest-api",
+      "evidence_id": "ev-rest-learning",
+      "split": "calibration",
+      "proposed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It names the exact topic but states only a learning interest.",
+        "context_eligible": false,
+        "context_eligible_rationale": "The text expresses learning interest, familiarity, or future intent only: Interested in learning how to build REST APIs with Python.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Build and maintain REST APIs for backend services."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It names the exact topic but states only a learning interest.",
+        "context_eligible": false,
+        "context_eligible_rationale": "The text expresses learning interest, familiarity, or future intent only: Interested in learning how to build REST APIs with Python.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Build and maintain REST APIs for backend services."
+      }
+    },
+    {
+      "requirement_id": "req-rest-api",
+      "evidence_id": "ev-python-cleaning",
+      "split": "calibration",
+      "proposed_labels": {
+        "semantic_relevance": "unrelated",
+        "semantic_relevance_rationale": "Unrelated relevance: It describes automation work, not backend API development.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Automated CSV cleanup with a Python script for the finance team.",
+        "practical_support": false,
+        "practical_support_rationale": "This completed CSV automation work is unrelated to REST API development and does not demonstrate the required backend API capability."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "unrelated",
+        "semantic_relevance_rationale": "Unrelated relevance: It describes automation work, not backend API development.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Automated CSV cleanup with a Python script for the finance team.",
+        "practical_support": false,
+        "practical_support_rationale": "This completed CSV automation work is unrelated to REST API development and does not demonstrate the required backend API capability."
+      }
+    },
+    {
+      "requirement_id": "req-rest-api",
+      "evidence_id": "ev-api-specification",
+      "split": "calibration",
+      "proposed_labels": {
+        "semantic_relevance": "medium",
+        "semantic_relevance_rationale": "Medium relevance: It concerns backend APIs but describes design and documentation rather than implemented services.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Created a backend service design and documented an API specification without implementing endpoints.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Build and maintain REST APIs for backend services."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "medium",
+        "semantic_relevance_rationale": "Medium relevance: It concerns backend APIs but describes design and documentation rather than implemented services.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Created a backend service design and documented an API specification without implementing endpoints.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Build and maintain REST APIs for backend services."
+      }
+    },
+    {
+      "requirement_id": "req-data-viz",
+      "evidence_id": "ev-plotly-analysis",
+      "split": "calibration",
+      "proposed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It combines data analysis with interactive visualization and reporting.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Analyzed customer data and built interactive Plotly dashboards to communicate trends.",
+        "practical_support": true,
+        "practical_support_rationale": "This completed activity demonstrates the requested capability: Analyze datasets and communicate insights through interactive visualizations."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It combines data analysis with interactive visualization and reporting.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Analyzed customer data and built interactive Plotly dashboards to communicate trends.",
+        "practical_support": true,
+        "practical_support_rationale": "This completed activity demonstrates the requested capability: Analyze datasets and communicate insights through interactive visualizations."
+      }
+    },
+    {
+      "requirement_id": "req-data-viz",
+      "evidence_id": "ev-viz-familiarity",
+      "split": "calibration",
+      "proposed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It names the requested area but claims familiarity rather than completed work.",
+        "context_eligible": false,
+        "context_eligible_rationale": "The text expresses learning interest, familiarity, or future intent only: Familiar with Tableau and data visualization concepts.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Analyze datasets and communicate insights through interactive visualizations."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It names the requested area but claims familiarity rather than completed work.",
+        "context_eligible": false,
+        "context_eligible_rationale": "The text expresses learning interest, familiarity, or future intent only: Familiar with Tableau and data visualization concepts.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Analyze datasets and communicate insights through interactive visualizations."
+      }
+    },
+    {
+      "requirement_id": "req-data-viz",
+      "evidence_id": "ev-sql-dataset-query",
+      "split": "calibration",
+      "proposed_labels": {
+        "semantic_relevance": "medium",
+        "semantic_relevance_rationale": "Medium relevance: It shows practical data retrieval but not analysis communicated through visualization.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Queried a customer dataset with SQL and exported the results for review.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Analyze datasets and communicate insights through interactive visualizations."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "medium",
+        "semantic_relevance_rationale": "Medium relevance: It shows practical data retrieval but not analysis communicated through visualization.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Queried a customer dataset with SQL and exported the results for review.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Analyze datasets and communicate insights through interactive visualizations."
+      }
+    },
+    {
+      "requirement_id": "req-data-viz",
+      "evidence_id": "ev-customer-api",
+      "split": "calibration",
+      "proposed_labels": {
+        "semantic_relevance": "unrelated",
+        "semantic_relevance_rationale": "Unrelated relevance: It is completed backend work but does not demonstrate analysis or visualization.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Deployed a REST API for customer account records.",
+        "practical_support": false,
+        "practical_support_rationale": "This completed REST API work does not demonstrate dataset analysis communicated through interactive visualizations."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "unrelated",
+        "semantic_relevance_rationale": "Unrelated relevance: It is completed backend work but does not demonstrate analysis or visualization.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Deployed a REST API for customer account records.",
+        "practical_support": false,
+        "practical_support_rationale": "This completed REST API work does not demonstrate dataset analysis communicated through interactive visualizations."
+      }
+    },
+    {
+      "requirement_id": "req-python-automation",
+      "evidence_id": "ev-python-automation",
+      "split": "calibration",
+      "proposed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It directly describes automating recurring data work with Python scripts.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Automated data cleaning using Python scripts and scheduled recurring imports.",
+        "practical_support": true,
+        "practical_support_rationale": "This completed activity demonstrates the requested capability: Automate recurring data workflows with Python scripts."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It directly describes automating recurring data work with Python scripts.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Automated data cleaning using Python scripts and scheduled recurring imports.",
+        "practical_support": true,
+        "practical_support_rationale": "This completed activity demonstrates the requested capability: Automate recurring data workflows with Python scripts."
+      }
+    },
+    {
+      "requirement_id": "req-python-automation",
+      "evidence_id": "ev-python-learning",
+      "split": "calibration",
+      "proposed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It is about the exact topic but only expresses learning interest.",
+        "context_eligible": false,
+        "context_eligible_rationale": "The text expresses learning interest, familiarity, or future intent only: Interested in learning Python automation.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Automate recurring data workflows with Python scripts."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It is about the exact topic but only expresses learning interest.",
+        "context_eligible": false,
+        "context_eligible_rationale": "The text expresses learning interest, familiarity, or future intent only: Interested in learning Python automation.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Automate recurring data workflows with Python scripts."
+      }
+    },
+    {
+      "requirement_id": "req-python-automation",
+      "evidence_id": "ev-python-query",
+      "split": "calibration",
+      "proposed_labels": {
+        "semantic_relevance": "medium",
+        "semantic_relevance_rationale": "Medium relevance: It shows Python data work but not automation of a workflow.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Queried a dataset using Python and summarized the returned rows.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Automate recurring data workflows with Python scripts."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "medium",
+        "semantic_relevance_rationale": "Medium relevance: It shows Python data work but not automation of a workflow.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Queried a dataset using Python and summarized the returned rows.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Automate recurring data workflows with Python scripts."
+      }
+    },
+    {
+      "requirement_id": "req-python-automation",
+      "evidence_id": "ev-plotly-dashboard",
+      "split": "calibration",
+      "proposed_labels": {
+        "semantic_relevance": "low",
+        "semantic_relevance_rationale": "Low relevance: It is completed data work but is only distantly related to workflow automation.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Built a dashboard using Plotly to present monthly sales results.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Automate recurring data workflows with Python scripts."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "low",
+        "semantic_relevance_rationale": "Low relevance: It is completed data work but is only distantly related to workflow automation.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Built a dashboard using Plotly to present monthly sales results.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Automate recurring data workflows with Python scripts."
+      }
+    },
+    {
+      "requirement_id": "req-sql-operations",
+      "evidence_id": "ev-postgres-optimization",
+      "split": "calibration",
+      "proposed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It demonstrates SQL optimization and hands-on relational database operations.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Optimized SQL queries and managed PostgreSQL indexes for production reports.",
+        "practical_support": true,
+        "practical_support_rationale": "This completed activity demonstrates the requested capability: Write optimized SQL queries and manage relational database operations."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It demonstrates SQL optimization and hands-on relational database operations.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Optimized SQL queries and managed PostgreSQL indexes for production reports.",
+        "practical_support": true,
+        "practical_support_rationale": "This completed activity demonstrates the requested capability: Write optimized SQL queries and manage relational database operations."
+      }
+    },
+    {
+      "requirement_id": "req-sql-operations",
+      "evidence_id": "ev-sql-learning",
+      "split": "calibration",
+      "proposed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It matches the topic but describes learning rather than completed work.",
+        "context_eligible": false,
+        "context_eligible_rationale": "The text expresses learning interest, familiarity, or future intent only: Currently learning SQL query optimization and database administration.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Write optimized SQL queries and manage relational database operations."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It matches the topic but describes learning rather than completed work.",
+        "context_eligible": false,
+        "context_eligible_rationale": "The text expresses learning interest, familiarity, or future intent only: Currently learning SQL query optimization and database administration.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Write optimized SQL queries and manage relational database operations."
+      }
+    },
+    {
+      "requirement_id": "req-sql-operations",
+      "evidence_id": "ev-spreadsheet-automation",
+      "split": "calibration",
+      "proposed_labels": {
+        "semantic_relevance": "low",
+        "semantic_relevance_rationale": "Low relevance: It is practical automation work but does not demonstrate SQL or database operations.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Used Python to automate spreadsheet reports for the operations team.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Write optimized SQL queries and manage relational database operations."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "low",
+        "semantic_relevance_rationale": "Low relevance: It is practical automation work but does not demonstrate SQL or database operations.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Used Python to automate spreadsheet reports for the operations team.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Write optimized SQL queries and manage relational database operations."
+      }
+    },
+    {
+      "requirement_id": "req-sql-operations",
+      "evidence_id": "ev-sql-dashboard",
+      "split": "calibration",
+      "proposed_labels": {
+        "semantic_relevance": "medium",
+        "semantic_relevance_rationale": "Medium relevance: It shows SQL use but not query optimization or database administration.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Created a dashboard from SQL query results in a read-only analytics workspace.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Write optimized SQL queries and manage relational database operations."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "medium",
+        "semantic_relevance_rationale": "Medium relevance: It shows SQL use but not query optimization or database administration.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Created a dashboard from SQL query results in a read-only analytics workspace.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Write optimized SQL queries and manage relational database operations."
+      }
+    },
+    {
+      "requirement_id": "req-cloud-identity",
+      "evidence_id": "ev-cloud-iam-familiarity",
+      "split": "calibration",
+      "proposed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It names cloud IAM and identity federation, the exact areas in the requirement.",
+        "context_eligible": false,
+        "context_eligible_rationale": "The evidence states familiarity with the topics but no completed practical work.",
+        "practical_support": false,
+        "practical_support_rationale": "Familiarity does not demonstrate implementing access controls or identity federation in a cloud application."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It names cloud IAM and identity federation, the exact areas in the requirement.",
+        "context_eligible": false,
+        "context_eligible_rationale": "The evidence states familiarity with the topics but no completed practical work.",
+        "practical_support": false,
+        "practical_support_rationale": "Familiarity does not demonstrate implementing access controls or identity federation in a cloud application."
+      }
+    },
+    {
+      "requirement_id": "req-cloud-identity",
+      "evidence_id": "ev-cloud-jwt-authentication",
+      "split": "calibration",
+      "proposed_labels": {
+        "semantic_relevance": "medium",
+        "semantic_relevance_rationale": "Medium relevance: JWT middleware is adjacent authentication work but does not establish cloud role-based access or federation.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The evidence describes completed implementation of authentication middleware.",
+        "practical_support": false,
+        "practical_support_rationale": "The API authentication work does not demonstrate cloud IAM roles or identity federation."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "medium",
+        "semantic_relevance_rationale": "Medium relevance: JWT middleware is adjacent authentication work but does not establish cloud role-based access or federation.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The evidence describes completed implementation of authentication middleware.",
+        "practical_support": false,
+        "practical_support_rationale": "The API authentication work does not demonstrate cloud IAM roles or identity federation."
+      }
+    },
+    {
+      "requirement_id": "req-cloud-identity",
+      "evidence_id": "ev-cloud-sandbox-role",
+      "split": "calibration",
+      "proposed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It describes configuring IAM roles, closely matching the access-control topic.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The evidence describes a completed hands-on sandbox exercise.",
+        "practical_support": false,
+        "practical_support_rationale": "The limited training exercise did not connect the roles to an application or demonstrate the required implementation."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It describes configuring IAM roles, closely matching the access-control topic.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The evidence describes a completed hands-on sandbox exercise.",
+        "practical_support": false,
+        "practical_support_rationale": "The limited training exercise did not connect the roles to an application or demonstrate the required implementation."
+      }
+    },
+    {
+      "requirement_id": "req-redis-cache",
+      "evidence_id": "ev-redis-familiarity",
+      "split": "calibration",
+      "proposed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It names Redis caching and invalidation, the requirement's core topics.",
+        "context_eligible": false,
+        "context_eligible_rationale": "The evidence claims familiarity only and describes no completed cache work.",
+        "practical_support": false,
+        "practical_support_rationale": "Familiarity does not demonstrate optimizing Redis or managing application cache invalidation."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It names Redis caching and invalidation, the requirement's core topics.",
+        "context_eligible": false,
+        "context_eligible_rationale": "The evidence claims familiarity only and describes no completed cache work.",
+        "practical_support": false,
+        "practical_support_rationale": "Familiarity does not demonstrate optimizing Redis or managing application cache invalidation."
+      }
+    },
+    {
+      "requirement_id": "req-redis-cache",
+      "evidence_id": "ev-memory-cache",
+      "split": "calibration",
+      "proposed_labels": {
+        "semantic_relevance": "medium",
+        "semantic_relevance_rationale": "Medium relevance: It describes adjacent caching work but not Redis tuning or invalidation.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The evidence describes a completed change to an application function.",
+        "practical_support": false,
+        "practical_support_rationale": "An in-memory function cache does not demonstrate Redis operations or cache invalidation."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "medium",
+        "semantic_relevance_rationale": "Medium relevance: It describes adjacent caching work but not Redis tuning or invalidation.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The evidence describes a completed change to an application function.",
+        "practical_support": false,
+        "practical_support_rationale": "An in-memory function cache does not demonstrate Redis operations or cache invalidation."
+      }
+    },
+    {
+      "requirement_id": "req-redis-cache",
+      "evidence_id": "ev-redis-local",
+      "split": "calibration",
+      "proposed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It names Redis directly but explicitly omits tuning and invalidation.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The evidence describes a completed local Redis setup for development.",
+        "practical_support": false,
+        "practical_support_rationale": "The local setup did not include performance optimization or cache invalidation management."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It names Redis directly but explicitly omits tuning and invalidation.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The evidence describes a completed local Redis setup for development.",
+        "practical_support": false,
+        "practical_support_rationale": "The local setup did not include performance optimization or cache invalidation management."
+      }
+    },
+    {
+      "requirement_id": "req-ml-development",
+      "evidence_id": "ev-trained-classifier",
+      "split": "held_out",
+      "proposed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It explicitly describes training and evaluating a classification model.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Trained and evaluated a gradient-boosted classifier with scikit-learn.",
+        "practical_support": true,
+        "practical_support_rationale": "This completed activity demonstrates the requested capability: Develop and evaluate machine-learning models for classification tasks."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It explicitly describes training and evaluating a classification model.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Trained and evaluated a gradient-boosted classifier with scikit-learn.",
+        "practical_support": true,
+        "practical_support_rationale": "This completed activity demonstrates the requested capability: Develop and evaluate machine-learning models for classification tasks."
+      }
+    },
+    {
+      "requirement_id": "req-ml-development",
+      "evidence_id": "ev-pretrained-classifier",
+      "split": "held_out",
+      "proposed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It is closely related but only applies an existing model rather than developing one.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Used a pretrained classifier to score incoming customer records.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Develop and evaluate machine-learning models for classification tasks."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It is closely related but only applies an existing model rather than developing one.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Used a pretrained classifier to score incoming customer records.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Develop and evaluate machine-learning models for classification tasks."
+      }
+    },
+    {
+      "requirement_id": "req-ml-development",
+      "evidence_id": "ev-ml-future",
+      "split": "held_out",
+      "proposed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It describes the exact area as a future intention, not completed experience.",
+        "context_eligible": false,
+        "context_eligible_rationale": "The text expresses learning interest, familiarity, or future intent only: Plan to build machine-learning models using Python in a future project.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Develop and evaluate machine-learning models for classification tasks."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It describes the exact area as a future intention, not completed experience.",
+        "context_eligible": false,
+        "context_eligible_rationale": "The text expresses learning interest, familiarity, or future intent only: Plan to build machine-learning models using Python in a future project.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Develop and evaluate machine-learning models for classification tasks."
+      }
+    },
+    {
+      "requirement_id": "req-ml-development",
+      "evidence_id": "ev-sales-dashboard",
+      "split": "held_out",
+      "proposed_labels": {
+        "semantic_relevance": "unrelated",
+        "semantic_relevance_rationale": "Unrelated relevance: It is completed visualization work and does not demonstrate model development.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Designed a dashboard to visualize weekly sales KPIs.",
+        "practical_support": false,
+        "practical_support_rationale": "This dashboard visualization work does not demonstrate developing or evaluating classification models."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "unrelated",
+        "semantic_relevance_rationale": "Unrelated relevance: It is completed visualization work and does not demonstrate model development.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Designed a dashboard to visualize weekly sales KPIs.",
+        "practical_support": false,
+        "practical_support_rationale": "This dashboard visualization work does not demonstrate developing or evaluating classification models."
+      }
+    },
+    {
+      "requirement_id": "req-data-pipelines",
+      "evidence_id": "ev-airflow-etl",
+      "split": "held_out",
+      "proposed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It directly demonstrates ETL pipeline construction for ingestion and transformation.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Built Airflow ETL pipelines to ingest and transform event data reliably.",
+        "practical_support": true,
+        "practical_support_rationale": "This completed activity demonstrates the requested capability: Design and maintain reliable ETL pipelines for data ingestion and transformation."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It directly demonstrates ETL pipeline construction for ingestion and transformation.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Built Airflow ETL pipelines to ingest and transform event data reliably.",
+        "practical_support": true,
+        "practical_support_rationale": "This completed activity demonstrates the requested capability: Design and maintain reliable ETL pipelines for data ingestion and transformation."
+      }
+    },
+    {
+      "requirement_id": "req-data-pipelines",
+      "evidence_id": "ev-warehouse-query",
+      "split": "held_out",
+      "proposed_labels": {
+        "semantic_relevance": "medium",
+        "semantic_relevance_rationale": "Medium relevance: It uses data warehouse systems but does not demonstrate pipeline engineering.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Queried warehouse tables with SQL to report weekly totals.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Design and maintain reliable ETL pipelines for data ingestion and transformation."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "medium",
+        "semantic_relevance_rationale": "Medium relevance: It uses data warehouse systems but does not demonstrate pipeline engineering.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Queried warehouse tables with SQL to report weekly totals.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Design and maintain reliable ETL pipelines for data ingestion and transformation."
+      }
+    },
+    {
+      "requirement_id": "req-data-pipelines",
+      "evidence_id": "ev-airflow-familiarity",
+      "split": "held_out",
+      "proposed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It names the relevant tools but only claims familiarity.",
+        "context_eligible": false,
+        "context_eligible_rationale": "The text expresses learning interest, familiarity, or future intent only: Familiar with Apache Airflow and ETL concepts.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Design and maintain reliable ETL pipelines for data ingestion and transformation."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It names the relevant tools but only claims familiarity.",
+        "context_eligible": false,
+        "context_eligible_rationale": "The text expresses learning interest, familiarity, or future intent only: Familiar with Apache Airflow and ETL concepts.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Design and maintain reliable ETL pipelines for data ingestion and transformation."
+      }
+    },
+    {
+      "requirement_id": "req-data-pipelines",
+      "evidence_id": "ev-account-api",
+      "split": "held_out",
+      "proposed_labels": {
+        "semantic_relevance": "unrelated",
+        "semantic_relevance_rationale": "Unrelated relevance: It is completed backend work unrelated to data ingestion pipelines.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Implemented REST endpoints for account management services.",
+        "practical_support": false,
+        "practical_support_rationale": "This REST endpoint implementation does not demonstrate ETL data-ingestion or transformation pipelines."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "unrelated",
+        "semantic_relevance_rationale": "Unrelated relevance: It is completed backend work unrelated to data ingestion pipelines.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Implemented REST endpoints for account management services.",
+        "practical_support": false,
+        "practical_support_rationale": "This REST endpoint implementation does not demonstrate ETL data-ingestion or transformation pipelines."
+      }
+    },
+    {
+      "requirement_id": "req-container-deployment",
+      "evidence_id": "ev-docker-aws",
+      "split": "held_out",
+      "proposed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It explicitly covers both containerization and cloud deployment.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Containerized a FastAPI service with Docker and deployed it to AWS.",
+        "practical_support": true,
+        "practical_support_rationale": "This completed activity demonstrates the requested capability: Containerize services and deploy them to cloud production environments."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It explicitly covers both containerization and cloud deployment.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Containerized a FastAPI service with Docker and deployed it to AWS.",
+        "practical_support": true,
+        "practical_support_rationale": "This completed activity demonstrates the requested capability: Containerize services and deploy them to cloud production environments."
+      }
+    },
+    {
+      "requirement_id": "req-container-deployment",
+      "evidence_id": "ev-docker-local-only",
+      "split": "held_out",
+      "proposed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It demonstrates containerization but not the required production deployment.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Built a Docker image locally and ran it for development, without a cloud deployment.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Containerize services and deploy them to cloud production environments."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It demonstrates containerization but not the required production deployment.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Built a Docker image locally and ran it for development, without a cloud deployment.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Containerize services and deploy them to cloud production environments."
+      }
+    },
+    {
+      "requirement_id": "req-container-deployment",
+      "evidence_id": "ev-kubernetes-interest",
+      "split": "held_out",
+      "proposed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It states an intention to learn rather than completed deployment work.",
+        "context_eligible": false,
+        "context_eligible_rationale": "The text expresses learning interest, familiarity, or future intent only: Interested in learning Kubernetes deployment for future projects.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Containerize services and deploy them to cloud production environments."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It states an intention to learn rather than completed deployment work.",
+        "context_eligible": false,
+        "context_eligible_rationale": "The text expresses learning interest, familiarity, or future intent only: Interested in learning Kubernetes deployment for future projects.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Containerize services and deploy them to cloud production environments."
+      }
+    },
+    {
+      "requirement_id": "req-container-deployment",
+      "evidence_id": "ev-pytest-container",
+      "split": "held_out",
+      "proposed_labels": {
+        "semantic_relevance": "unrelated",
+        "semantic_relevance_rationale": "Unrelated relevance: It is practical software work but does not demonstrate container deployment.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Wrote automated unit tests for a Python library.",
+        "practical_support": false,
+        "practical_support_rationale": "This unit-test work does not demonstrate containerization or cloud production deployment."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "unrelated",
+        "semantic_relevance_rationale": "Unrelated relevance: It is practical software work but does not demonstrate container deployment.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Wrote automated unit tests for a Python library.",
+        "practical_support": false,
+        "practical_support_rationale": "This unit-test work does not demonstrate containerization or cloud production deployment."
+      }
+    },
+    {
+      "requirement_id": "req-software-testing",
+      "evidence_id": "ev-pytest-integration",
+      "split": "held_out",
+      "proposed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It directly demonstrates creating and maintaining automated integration tests.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Wrote and maintained automated pytest integration tests for backend services.",
+        "practical_support": true,
+        "practical_support_rationale": "This completed activity demonstrates the requested capability: Design and run automated integration tests to ensure software quality."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It directly demonstrates creating and maintaining automated integration tests.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Wrote and maintained automated pytest integration tests for backend services.",
+        "practical_support": true,
+        "practical_support_rationale": "This completed activity demonstrates the requested capability: Design and run automated integration tests to ensure software quality."
+      }
+    },
+    {
+      "requirement_id": "req-software-testing",
+      "evidence_id": "ev-test-plan-review",
+      "split": "held_out",
+      "proposed_labels": {
+        "semantic_relevance": "medium",
+        "semantic_relevance_rationale": "Medium relevance: It shows completed quality-related work but not designing or running automated tests.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Reviewed a test plan and discussed quality practices with the development team.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Design and run automated integration tests to ensure software quality."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "medium",
+        "semantic_relevance_rationale": "Medium relevance: It shows completed quality-related work but not designing or running automated tests.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Reviewed a test plan and discussed quality practices with the development team.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Design and run automated integration tests to ensure software quality."
+      }
+    },
+    {
+      "requirement_id": "req-software-testing",
+      "evidence_id": "ev-testing-interest",
+      "split": "held_out",
+      "proposed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It describes a future learning goal, not completed test engineering.",
+        "context_eligible": false,
+        "context_eligible_rationale": "The text expresses learning interest, familiarity, or future intent only: Want to learn automated testing with pytest.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Design and run automated integration tests to ensure software quality."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It describes a future learning goal, not completed test engineering.",
+        "context_eligible": false,
+        "context_eligible_rationale": "The text expresses learning interest, familiarity, or future intent only: Want to learn automated testing with pytest.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Design and run automated integration tests to ensure software quality."
+      }
+    },
+    {
+      "requirement_id": "req-software-testing",
+      "evidence_id": "ev-microservice-deploy",
+      "split": "held_out",
+      "proposed_labels": {
+        "semantic_relevance": "low",
+        "semantic_relevance_rationale": "Low relevance: It is practical software delivery but does not demonstrate integration testing.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Deployed a containerized microservice to a production environment.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Design and run automated integration tests to ensure software quality."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "low",
+        "semantic_relevance_rationale": "Low relevance: It is practical software delivery but does not demonstrate integration testing.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Deployed a containerized microservice to a production environment.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Design and run automated integration tests to ensure software quality."
+      }
+    },
+    {
+      "requirement_id": "req-kubernetes-operations",
+      "evidence_id": "ev-managed-container-service",
+      "split": "held_out",
+      "proposed_labels": {
+        "semantic_relevance": "medium",
+        "semantic_relevance_rationale": "Medium relevance: It demonstrates cloud container deployment but not Kubernetes cluster operations.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Deployed a Docker container to AWS using a managed application service.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Operate Kubernetes clusters and troubleshoot production incidents."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "medium",
+        "semantic_relevance_rationale": "Medium relevance: It demonstrates cloud container deployment but not Kubernetes cluster operations.",
+        "context_eligible": true,
+        "context_eligible_rationale": "The text describes completed, practical activity: Deployed a Docker container to AWS using a managed application service.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Operate Kubernetes clusters and troubleshoot production incidents."
+      }
+    },
+    {
+      "requirement_id": "req-kubernetes-operations",
+      "evidence_id": "ev-kubernetes-learning",
+      "split": "held_out",
+      "proposed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It mentions the exact skill but expresses only learning interest.",
+        "context_eligible": false,
+        "context_eligible_rationale": "The text expresses learning interest, familiarity, or future intent only: Interested in learning Kubernetes cluster administration.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Operate Kubernetes clusters and troubleshoot production incidents."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It mentions the exact skill but expresses only learning interest.",
+        "context_eligible": false,
+        "context_eligible_rationale": "The text expresses learning interest, familiarity, or future intent only: Interested in learning Kubernetes cluster administration.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Operate Kubernetes clusters and troubleshoot production incidents."
+      }
+    },
+    {
+      "requirement_id": "req-kubernetes-operations",
+      "evidence_id": "ev-kubernetes-familiarity",
+      "split": "held_out",
+      "proposed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It claims familiarity but does not describe operational experience.",
+        "context_eligible": false,
+        "context_eligible_rationale": "The text expresses learning interest, familiarity, or future intent only: Familiar with Kubernetes terminology and cluster concepts.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Operate Kubernetes clusters and troubleshoot production incidents."
+      },
+      "reviewed_labels": {
+        "semantic_relevance": "high",
+        "semantic_relevance_rationale": "High relevance: It claims familiarity but does not describe operational experience.",
+        "context_eligible": false,
+        "context_eligible_rationale": "The text expresses learning interest, familiarity, or future intent only: Familiar with Kubernetes terminology and cluster concepts.",
+        "practical_support": false,
+        "practical_support_rationale": "Despite its semantic relation, this evidence does not demonstrate the requested capability: Operate Kubernetes clusters and troubleshoot production incidents."
+      }
+    }
+  ]
+}

@@ -2,3 +2,4 @@ fastapi
 uvicorn
 pdfplumber
 python-multipart
+sentence-transformers>=3.4,<6

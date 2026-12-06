@@ -48,7 +48,9 @@ Resume Analyzer and Job Matcher/
 |   `-- requirements.txt
 `-- README.md
 ```
+## Live Demo
 
+[Open the app]([https://your-app-name.streamlit.app](https://shreyasingh1709-resume-analyzer-and-job-matc-frontendapp-hznf3o.streamlit.app/))
 ---
 
 ## Backend
@@ -96,6 +98,7 @@ Resume Analyzer and Job Matcher/
   2. `py -3.10 -m pip install -r requirements.txt`
   3. `py -3.10 -m streamlit run app.py`
 
+Demo:
 ---
 
 ## Example Workflow

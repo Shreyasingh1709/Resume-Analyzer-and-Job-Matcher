@@ -50,7 +50,7 @@ Resume Analyzer and Job Matcher/
 ```
 ## Live Demo
 
-[Open the app]([https://your-app-name.streamlit.app](https://shreyasingh1709-resume-analyzer-and-job-matc-frontendapp-hznf3o.streamlit.app/))
+[Open the app] (https://shreyasingh1709-resume-analyzer-and-job-matc-frontendapp-hznf3o.streamlit.app/)
 ---
 
 ## Backend
